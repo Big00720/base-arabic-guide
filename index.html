@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Base من الصفر — أول محفظة وأول معاملة (بالعربي)</title>
+<meta name="description" content="دليل عربي عملي يوصّلك من ولا حاجة لحد أول محفظة وأول معاملة على شبكة Base: خطوات، رسوم، أخطاء بتكلف فلوس، وطرق النصب اللي لازم تعرفها.">
+<meta name="theme-color" content="#0052ff">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Base من الصفر — أول محفظة وأول معاملة (بالعربي)">
+<meta property="og:description" content="من غير كلام تسويقي: محفظة، شبكة Base، أول معاملة، والأخطاء اللي بتكلف فلوس.">
+<meta property="og:locale" content="ar_AR">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230052ff'/><circle cx='50' cy='50' r='20' fill='white'/></svg>">
+<style>
+  :root{
+    --ink:#0b0d12; --muted:#5b6472; --line:#e5e8ef; --bg:#ffffff;
+    --panel:#f7f8fb; --blue:#0052ff; --blue-soft:#eef3ff;
+    --warn:#a3231b; --warn-soft:#fdf1f0; --warn-line:#f3cfcb;
+    --ok:#0a6b45; --ok-soft:#eefaf4; --ok-line:#c9ebda;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"Segoe UI",system-ui,-apple-system,"Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,Arial,sans-serif;
+    font-size:17px; line-height:1.95;
+  }
+  .wrap{max-width:780px; margin:0 auto; padding:0 20px 80px}
+  a{color:var(--blue); text-decoration:none; border-bottom:1px solid #cddbff}
+  a:hover{border-bottom-color:var(--blue)}
+  h1,h2,h3{line-height:1.4; margin:0 0 12px}
+  h1{font-size:2rem; letter-spacing:-.3px}
+  h2{font-size:1.42rem; margin-top:0}
+  h3{font-size:1.1rem; margin-top:26px}
+  p{margin:0 0 14px}
+  ul,ol{margin:0 0 16px; padding-inline-start:22px}
+  li{margin-bottom:9px}
+  code{
+    font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+    font-size:.86em; background:var(--panel); border:1px solid var(--line);
+    padding:1px 6px; border-radius:6px; direction:ltr; display:inline-block;
+    max-width:100%; overflow-wrap:anywhere;
+  }
+  .ltr{direction:ltr; unicode-bidi:isolate}
+
+  /* ---------- header ---------- */
+  header{padding:52px 0 34px; border-bottom:1px solid var(--line); margin-bottom:40px}
+  .kicker{display:inline-flex; align-items:center; gap:8px; font-size:.82rem; color:var(--blue);
+    background:var(--blue-soft); border-radius:999px; padding:5px 14px; margin-bottom:18px; font-weight:600}
+  .kicker span{width:7px;height:7px;border-radius:50%;background:var(--blue)}
+  .lead{font-size:1.1rem; color:var(--muted); max-width:60ch}
+  .facts{display:flex; flex-wrap:wrap; gap:10px; margin-top:26px}
+  .fact{border:1px solid var(--line); border-radius:10px; padding:8px 14px; font-size:.88rem; color:var(--muted); background:#fff}
+  .fact b{color:var(--ink); font-weight:600}
+
+  /* ---------- toc ---------- */
+  nav.toc{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:18px 22px; margin-bottom:46px}
+  nav.toc p{margin:0 0 10px; font-weight:600; font-size:.95rem}
+  nav.toc ol{margin:0; padding-inline-start:20px; font-size:.95rem; columns:2; column-gap:26px}
+  nav.toc li{margin-bottom:4px}
+  nav.toc a{border:none}
+
+  /* ---------- sections ---------- */
+  section{margin-bottom:54px; scroll-margin-top:20px}
+  .num{display:inline-block; font-size:.78rem; font-weight:700; color:var(--blue);
+    background:var(--blue-soft); border-radius:8px; padding:2px 9px; margin-bottom:10px}
+  .hr{height:1px; background:var(--line); margin:46px 0}
+
+  /* ---------- boxes ---------- */
+  .box{border-radius:var(--radius); padding:20px 22px; margin:22px 0; border:1px solid var(--line); background:var(--panel)}
+  .box h3{margin:0 0 8px; font-size:1.02rem}
+  .box p:last-child, .box ul:last-child{margin-bottom:0}
+  .warn{background:var(--warn-soft); border-color:var(--warn-line)}
+  .warn h3{color:var(--warn)}
+  .ok{background:var(--ok-soft); border-color:var(--ok-line)}
+  .ok h3{color:var(--ok)}
+
+  /* ---------- steps ---------- */
+  ol.steps{list-style:none; padding:0; counter-reset:s}
+  ol.steps>li{position:relative; padding-inline-start:46px; margin-bottom:22px; counter-increment:s}
+  ol.steps>li::before{
+    content:counter(s); position:absolute; inset-inline-start:0; top:2px;
+    width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff;
+    font-size:.9rem; font-weight:700; display:flex; align-items:center; justify-content:center;
+    font-family:system-ui,sans-serif;
+  }
+  ol.steps>li b{display:block; margin-bottom:2px}
+
+  /* ---------- diagram ---------- */
+  .diagram{border:1px solid var(--line); border-radius:var(--radius); padding:22px 18px; margin:26px 0; background:#fff}
+  .diagram .cap{font-size:.84rem; color:var(--muted); text-align:center; margin:14px 0 0}
+  .flow{display:flex; align-items:center; justify-content:center; gap:6px; flex-wrap:wrap}
+  .node{flex:1 1 0; min-width:0; text-align:center; border:1px solid var(--line);
+    border-radius:10px; padding:12px 8px; font-size:.84rem; line-height:1.5; background:var(--panel)}
+  .flow{flex-wrap:nowrap}
+  .node b{display:block; font-size:.95rem; margin-bottom:2px}
+  .arrow{color:#9aa3b2; font-size:1.2rem; padding:0 2px}
+  .diagram.risk .node{background:var(--warn-soft); border-color:var(--warn-line)}
+  .diagram.risk .arrow{color:#d79b95}
+
+  /* ---------- network compare ---------- */
+  .nets{display:flex; gap:14px; flex-wrap:wrap}
+  .net{flex:1 1 220px; border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--panel)}
+  .net.hl{border-color:#b9cdff; background:var(--blue-soft)}
+  .net b{display:block; margin-bottom:6px}
+  .net .addr{font-family:ui-monospace,monospace; font-size:.78rem; color:var(--muted); direction:ltr; text-align:left}
+
+  /* ---------- table ---------- */
+  .tbl{width:100%; border-collapse:collapse; margin:20px 0; font-size:.94rem}
+  .tbl th,.tbl td{text-align:start; padding:11px 12px; border-bottom:1px solid var(--line); vertical-align:top}
+  .tbl th{font-weight:600; background:var(--panel); font-size:.88rem}
+  .tbl td:first-child{white-space:nowrap; font-weight:600}
+
+  /* ---------- checklist ---------- */
+  ul.check{list-style:none; padding:0}
+  ul.check li{display:flex; gap:10px; align-items:flex-start; margin-bottom:12px}
+  ul.check input{margin-top:9px; width:18px; height:18px; accent-color:var(--blue); flex:none}
+
+  /* ---------- misc ---------- */
+  .tag{display:inline-block; font-size:.76rem; font-weight:700; padding:2px 8px; border-radius:6px; background:var(--warn-soft); color:var(--warn); margin-inline-end:6px}
+  .tag.ok{background:var(--ok-soft); color:var(--ok)}
+  footer{border-top:1px solid var(--line); padding-top:26px; font-size:.9rem; color:var(--muted)}
+  footer ul{padding-inline-start:20px}
+  .q{border-inline-start:3px solid var(--blue); padding-inline-start:16px; margin:22px 0; color:var(--ink)}
+  @media (max-width:600px){
+    body{font-size:16px}
+    h1{font-size:1.65rem}
+    nav.toc ol{columns:1}
+    header{padding-top:36px}
+    .arrow{display:none}
+    .flow{flex-wrap:wrap}
+    .node{flex:1 1 100%}
+    /* tables become stacked blocks so the value column gets the full width */
+    .tbl,.tbl tbody,.tbl tr,.tbl td,.tbl th{display:block; width:100%}
+    .tbl tr:first-child{display:none}
+    .tbl tr{border-bottom:1px solid var(--line); padding:12px 0}
+    .tbl td,.tbl th{border:none; padding:0 0 4px; text-align:start}
+    .tbl td:first-child{color:var(--blue); font-size:.95rem}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker"><span></span>دليل عملي · مش نصيحة مالية</div>
+  <h1>Base من الصفر</h1>
+  <p class="lead">لو عمرك ما استخدمت محفظة، الصفحة دي بتوصّلك لحد أول معاملة على شبكة Base. مفيش كلام تسويقي، ومفيش وعود بأرباح. خطوات، رسوم حقيقية، وأخطاء بتكلف ناس فلوس كل يوم.</p>
+  <div class="facts">
+    <div class="fact">الوقت: <b>20–30 دقيقة</b></div>
+    <div class="fact">المطلوب: <b>تليفون أو متصفح</b></div>
+    <div class="fact">تكلفة التجربة: <b>أقل من دولار</b></div>
+    <div class="fact">آخر تحديث: <b>ديسمبر 2026</b></div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="محتويات الصفحة">
+  <p>اللي في الصفحة</p>
+  <ol>
+    <li><a href="#what">Base إيه بالظبط</a></li>
+    <li><a href="#terms">مصطلحات في دقيقتين</a></li>
+    <li><a href="#wallet">أول محفظة</a></li>
+    <li><a href="#network">إزاي تدخل على Base</a></li>
+    <li><a href="#fund">إزاي تجيب فلوس</a></li>
+    <li><a href="#first">أول معاملة</a></li>
+    <li><a href="#mistakes">أخطاء بتكلف فلوس</a></li>
+    <li><a href="#scams">النصب: إزاي بيتسرق الناس</a></li>
+    <li><a href="#checklist">قائمة تحقق</a></li>
+    <li><a href="#faq">أسئلة بتتكرر</a></li>
+    <li><a href="#sources">المصادر</a></li>
+  </ol>
+</nav>
+
+<section id="what">
+  <div class="num">01</div>
+  <h2>Base إيه بالظبط</h2>
+  <p><b>Base شبكة بلوكتشين من إنتاج Coinbase، مبنية فوق Ethereum.</b> الفكرة بسيطة: نفس أمان Ethereum، بس معاملات أسرع بكتير وأرخص بكتير — أغلب المعاملات بتتكلف أقل من سنت، وبتتأكد في أقل من ثانية.</p>
+  <p>مش تطبيق، ومش عملة. هي شبكة، زي طريق سريع. المحفظة هي عربيتك، والتطبيقات اللي بتشتغل عليها (DEX، ألعاب، محافظ، أسواق) هي المحلات على الطريق.</p>
+
+  <div class="box warn">
+    <h3>مفيش عملة رسمية اسمها Base</h3>
+    <p>Coinbase قالت إنها بتبدأ تدرس فكرة عملة للشبكة في 2025، ولسه مفيش إعلان رسمي عن عملة. أي حد بيبيعلك "عملة Base" أو "توكن BASE" أو بيقولك "اشترك في التوزيع المجاني" — ده غالبًا نصب. التعامل الرسمي الوحيد هو <span class="ltr">base.org</span> وحسابات Base الرسمية.</p>
+  </div>
+</section>
+
+<section id="terms">
+  <div class="num">02</div>
+  <h2>مصطلحات في دقيقتين</h2>
+  <p>ستة كلمات لو فهمتهم، الصفحة كلها هتبقى واضحة.</p>
+  <table class="tbl">
+    <tr><th>المصطلح</th><th>معناه ببساطة</th></tr>
+    <tr><td>محفظة</td><td>برنامج بيحفظ <b>مفاتيحك</b>، مش فلوسك. الفلوس نفسها مسجلة على الشبكة. لو مسحت التطبيق ورجّعت المفاتيح، فلوسك ترجع.</td></tr>
+    <tr><td>عنوان</td><td>زي رقم حساب، بيبدأ بـ <code>0x</code> وطوله 42 حرف. تنشره عادي، مفيش منه خطر. اللي مينفعش تنشره هو المفاتيح.</td></tr>
+    <tr><td>كلمات الاسترداد</td><td>12 كلمة بتفتح محفظتك بالكامل. اللي معاه الكلمات = معاه الفلوس. مفيش "استرجاع" من غيرها.</td></tr>
+    <tr><td>غاز (Gas)</td><td>رسوم الشبكة على كل معاملة، وبتتدفع بـ <b>ETH</b> على Base مهما كانت العملة اللي بتحوّلها.</td></tr>
+    <tr><td>معاملة</td><td>تحويل أو موافقة أو تحويل بين عملتين. ليها رقم، وتقدر تشوفها على <span class="ltr">basescan.org</span>.</td></tr>
+    <tr><td>موافقة (Approve)</td><td>إذن بتديه لتطبيق يسحب عملة معينة من محفظتك. هنا بيحصل معظم النصب، مش في التحويل.</td></tr>
+  </table>
+</section>
+
+<section id="wallet">
+  <div class="num">03</div>
+  <h2>أول محفظة</h2>
+  <p>اختار مسار واحد بس وامشي عليه:</p>
+  <ul>
+    <li><b>على التليفون:</b> تطبيق Base App الرسمي (اسمه اتغيّر أكتر من مرة: Coinbase Wallet، وبعدها Base App). نزّله من لينك رسمي: <span class="ltr">base.org</span> أو <span class="ltr">coinbase.com/wallet/downloads</span>.</li>
+    <li><b>على الكمبيوتر:</b> إضافة المتصفح <b>Coinbase Wallet</b> من متجر Chrome الرسمي، أو <b>MetaMask</b> من <span class="ltr">metamask.io</span>.</li>
+  </ul>
+
+  <div class="box warn">
+    <h3>الاسم مش دليل — المطوّر هو الدليل</h3>
+    <p>في المتاجر فيه تطبيقات بتقلّد الاسم والشكل. قبل ما تنزّل أي حاجة: بص على اسم المطوّر لازم يكون <b>Coinbase</b>، وعدد التحميلات، والتقييمات. ولو حد بعتلك لينك تحميل على واتساب أو تليجرام، اتجاهله.</p>
+  </div>
+
+  <ol class="steps">
+    <li><b>نزّل التطبيق واختار "إنشاء محفظة جديدة"</b> متستوردش محفظة حد تاني، ومتشتريش محفظة جاهزة من أي حد.</li>
+    <li><b>احفظ كلمات الاسترداد على ورق</b> لو ظهرتلك 12 كلمة: اكتبها بإيدك على ورقة أو كرّاسة، واحفظها في مكان مأمّن. مفيش صورة، مفيش Notes، مفيش Google Drive، مفيش رسالة لنفسك على واتساب.</li>
+    <li><b>لو التطبيق عملك محفظة من غير 12 كلمة</b> (محفظة بـ passkey/بصمة)، يبقى فيه شاشة "باك أب" أو "استرداد" — اعملها فورًا وافهمها كويس. من غير باك أب، ضياع التليفون = ضياع الفلوس.</li>
+    <li><b>حط PIN أو بصمة</b> وقفل التطبيق بكلمة سر على التليفون نفسه.</li>
+    <li><b>متورّطش مبالغ كبيرة في أول أسبوع.</b> أول محفظة بتتعلّم عليها، مش بتتخزن فيها.</li>
+  </ol>
+
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>تنزيل رسمي</b>من موقع Coinbase/base</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>محفظة جديدة</b>مش مستوردة</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>نسخة على ورق</b>12 كلمة أو باك أب</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>قفل</b>PIN / بصمة</div>
+    </div>
+    <p class="cap">ترتيب الشغل الصح: النسخة الورقية قبل أي فلوس تدخل المحفظة.</p>
+  </div>
+</section>
+
+<section id="network">
+  <div class="num">04</div>
+  <h2>إزاي تدخل على Base</h2>
+  <p>لو بتستخدم Base App: الشبكة موجودة جوّه التطبيق، ومش محتاج تضيف حاجة.</p>
+  <p>لو بتستخدم MetaMask أو محفظة متصفح: لازم تضيف شبكة Base مرة واحدة. دي الأرقام الرسمية من توثيق Base:</p>
+  <table class="tbl">
+    <tr><th>الحقل</th><th>القيمة</th></tr>
+    <tr><td>اسم الشبكة</td><td>Base</td></tr>
+    <tr><td>Chain ID</td><td><code>8453</code></td></tr>
+    <tr><td>RPC</td><td><code>https://mainnet.base.org</code></td></tr>
+    <tr><td>العملة</td><td>ETH</td></tr>
+    <tr><td>المستكشف</td><td><code>basescan.org</code></td></tr>
+  </table>
+  <p>أسهل من كده: في MetaMask فيه زرار "Add Base" جاهز، أو من <span class="ltr">chainlist.org</span> اختار "Base Mainnet" وتأكد إن الـ Chain ID 8453.</p>
+
+  <div class="box warn">
+    <h3>أهم فكرة في الصفحة: نفس العنوان، شبكة مختلفة = فلوس في مكان تاني</h3>
+    <p>عنوان محفظتك شغال على أكتر من شبكة (Ethereum، Base، غيرها). الفلوس مش بتتنقل بينهم لوحدها. لو حد بعتلك USDC على شبكة Ethereum وانت مستنيها على Base، مش هتظهر في محفظتك — هي موجودة، بس على شبكة تانية، ولازم تدفع غاز عشان تحرّكها. دي أكتر غلطة بتحصل للمبتدئين.</p>
+  </div>
+
+  <div class="diagram">
+    <div class="nets">
+      <div class="net hl">
+        <b>Base</b>
+        <div class="addr">0x7A3…9F2</div>
+        <p style="margin:8px 0 0; font-size:.88rem">الشبكة اللي بتتعلم عليها. رسوم أقل من سنت.</p>
+      </div>
+      <div class="net">
+        <b>Ethereum</b>
+        <div class="addr">0x7A3…9F2</div>
+        <p style="margin:8px 0 0; font-size:.88rem">نفس العنوان بالحرف، ورسوم أغلى بكتير. الفلوس هنا مش هتظهر على Base.</p>
+      </div>
+    </div>
+    <p class="cap">قبل أي تحويل: اتأكد إن الشبكة المختارة هي Base.</p>
+  </div>
+</section>
+
+<section id="fund">
+  <div class="num">05</div>
+  <h2>إزاي تجيب فلوس</h2>
+  <p>ثلاث طرق، مرتبة من الأسهل للمبتدئ:</p>
+
+  <h3>1. تحويل من منصة (الأشهر)</h3>
+  <p>لو عندك حساب على منصة كبيرة، اعمل سحب واختار شبكة <b>Base</b> في شاشة السحب، والصق عنوان محفظتك. جرّب بمبلغ صغير الأول (5 دولار مثلًا) واتأكد إنه وصل، وبعدين ابعت الباقي.</p>
+
+  <h3>2. شراء جوّه التطبيق</h3>
+  <p>محافظ زي Base App بتسمح تشتري بكارت أو تحويل بنكي جوّه التطبيق. أسهل، بس أغلى شوية (رسوم الخدمة)، ومش متاح في كل بلد.</p>
+
+  <h3>3. Bridge من Ethereum</h3>
+  <p>تحويل أصولك من Ethereum لـ Base عبر الجسر الرسمي اللي بتوصّل ليه من صفحة Base نفسها. مش للمبتدئين: بتدفع غاز على الشبكتين، والرجوع بياخد وقت أطول. لو مش محتاج، متعملهوش.</p>
+
+  <div class="box warn">
+    <h3>قبل ما تحوّل فلوس، اعرف قواعد بلدك</h3>
+    <p>في <b>مصر</b>: المادة 206 من قانون البنك المركزي رقم 194 لسنة 2020 بتحظر إصدار أو تداول أو الترويج للعملات المشفرة أو إنشاء منصة لتداولها، والبنك المركزي المصري أصدر تحذيرات متكررة من التعامل فيها. الصفحة دي تعليمية، والقرار المالي والقانوني قرارك، وأي مبلغ تحرّكه بيبقى على مسؤوليتك.</p>
+    <p>في <b>الإمارات</b>: استخدم منصة مرخّصة (منظّم دبي VARA، أو أسواق أبوظبي العالمية ADGM) واسأل عن الرسوم قبل أول عملية. لو حد عرض عليك صفقة "P2P" على تليجرام — ارفض. التحويل بيروح ومفيش رجعة.</p>
+  </div>
+</section>
+
+<section id="first">
+  <div class="num">06</div>
+  <h2>أول معاملة</h2>
+  <p>أسهل معاملة أولى هي <b>تحويل صغير بين عملتين</b> (swap) بمبلغ 1–2 دولار. صغيرة، سريعة، وبتعلّمك كل حاجة: الشبكة، الغاز، الموافقة، والتأكيد.</p>
+
+  <ol class="steps">
+    <li><b>جهّز شوية ETH للغاز</b> جوّه المحفظة على شبكة Base. دولار واحد كفاية لعشرات التجارب.</li>
+    <li><b>افتح منصة تبادل معروفة بتشتغل على Base</b> — زي <span class="ltr">app.uniswap.org</span> أو <span class="ltr">aerodrome.finance</span>. اتأكد من اللينك بنفسك، ومتفتحش لينك جالك في تعليق أو رسالة.</li>
+    <li><b>اربط المحفظة (Connect Wallet).</b> الربط لوحده مش خطر: هو مجرد تعريف الموقع بعنوانك. الخطر في الموافقة على سحب الأصول.</li>
+    <li><b>اختار زوج بسيط</b> زي USDC ← ETH، ومبلغ صغير جدًا.</li>
+    <li><b>راجع الشاشة قبل التأكيد:</b> الشبكة Base؟ الرسوم كام؟ أقل مبلغ هتستلمه (Slippage) منطقي؟</li>
+    <li><b>أكّد من المحفظة.</b> أول مرة هتطلعلك موافقة (Approve) على العملة، وبعدها المعاملة نفسها.</li>
+    <li><b>اتأكد بنفسك:</b> افتح <span class="ltr">basescan.org</span>، الصق عنوان محفظتك، وشوف المعاملة. لو ظاهرة بـ "Success" — خلصت، دي أول معاملة ليك على Base.</li>
+  </ol>
+
+  <div class="diagram">
+    <div class="flow">
+      <div class="node"><b>انت تأمر</b>من الموقع</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>المحفظة توقّع</b>بمفتاحك</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>Base تنفّذ</b>في أقل من ثانية</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>basescan</b>إثبات دائم</div>
+    </div>
+    <p class="cap">لو المحفظة ما وقعتش، مفيش معاملة. أي موقع بياخد فلوسك من غير توقيعك = مش ممكن.</p>
+  </div>
+
+  <div class="box ok">
+    <h3>بديل أبسط</h3>
+    <p>لو عندك صاحب عنده محفظة: ابعتله دولار USDC على Base. هتتعلم التحقق من العنوان، والغاز، والتأكيد — وده أهم تمرين للمبتدئ.</p>
+  </div>
+</section>
+
+<section id="mistakes">
+  <div class="num">07</div>
+  <h2>أخطاء بتكلف فلوس</h2>
+  <p>كل واحدة من دول حصلت لناس حقيقية، وأغلبها مفيش لها رجوع.</p>
+  <ul>
+    <li><span class="tag">شائع</span><b>تحويل على شبكة غلط.</b> اختارت Ethereum بدل Base، أو العكس. الحل: راجع اسم الشبكة في شاشة السحب قبل ما تأكد.</li>
+    <li><b>عنوان غلط أو ناقص.</b> معاملات البلوكشين نهائية. متبعتش أبدًا لأول مرة بمبلغ كبير، وابعت تجربة صغيرة الأول.</li>
+    <li><b>نسيان ETH للغاز.</b> عندك USDC بمية دولار ومش قادر تحرّكها لأن مفيش غاز. سيب دائمًا دولار ETH.</li>
+    <li><b>شراء عملة من لينك في تعليق.</b> أشهر طريقة سحب: عملة جديدة، تعليقات بتقول "اشتريت وبقى معايا"، واللينك بيودّي لعقد بياخد فلوسك.</li>
+    <li><b>الموافقة على Approve من موقع متعرفهوش.</b> الموافقة بتمنح الموقع إذن يسحب العملة كلها، مش المبلغ اللي انت شايفه.</li>
+    <li><b>تصوير كلمات الاسترداد.</b> أي صورة بتروح لخدمة سحابة، وأي حساب مخترق بيوصلها.</li>
+    <li><b>اعتبار المنصة محفظة.</b> فلوسك على منصة = فلوس في حيازة شركة. محفظتك = مفاتيحك معاك.</li>
+    <li><b>الطمع.</b> "أرباح 10% يوميًا" و"المنصة مضمونة" = الطريقة اللي بتضيع بيها فلوس ناس كتير. مفيش عائد مضمون في المجال ده.</li>
+  </ul>
+</section>
+
+<section id="scams">
+  <div class="num">08</div>
+  <h2>النصب: إزاي بيتسرق الناس</h2>
+
+  <div class="q">
+    <p><b>القاعدة الوحيدة اللي لو حفظتها تنجّيك من 90% من النصب:</b> مفيش أي حد محتاج كلمات الاسترداد بتاعتك. لا دعم فني، لا مطوّر، لا "فريق Base"، لا مسابقة، لا موظف منصة. اللي بيطلبها بياخد فلوسك كلها في ثانية.</p>
+  </div>
+
+  <h3>أشكال بتقابلها كل يوم</h3>
+  <ul>
+    <li><b>"أنا من الدعم الفني"</b> — رسالة DM على X أو تليجرام أو ديسكورد بعد ما تكتب مشكلة. الدعم الحقيقي مش بيبعت رسالة أولًا، ومش بيطلب كلمات.</li>
+    <li><b>"تحقق من محفظتك / استلم التوزيع"</b> — موقع شكله زي Base بالحرف، بيدخل المحفظة ويطلب Approve. الموافقة = سحب.</li>
+    <li><b>تطبيق مزوّر في المتجر</b> — نفس الاسم والأيقونة، ومطوّر مختلف.</li>
+    <li><b>عنوان شبيه في تاريخ معاملاتك</b> — حد بيبعتلك مبلغ صغير من عنوان أول حروفه وآخره زي عنوان صاحبك، فتنسخ الغلط وتبعتله انت.</li>
+    <li><b>"ابعتلي وأنا هبعتلك الضعف"</b> — ده مش نصب ذكي، ده نصب مباشر. متبعتش.</li>
+    <li><b>"وظيفة" أو "تدريب مدفوع"</b> — بيطلبوا منك تعمل إيداع أو "تفعيل محفظة" الأول.</li>
+  </ul>
+
+  <div class="diagram risk">
+    <div class="flow">
+      <div class="node"><b>رسالة + لينك</b>"اربح / تحقق"</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>Connect</b>ربط المحفظة</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>Approve</b>إذن بالسحب</div>
+      <span class="arrow">←</span>
+      <div class="node"><b>سحب</b>الفلوس تخرج</div>
+    </div>
+    <p class="cap">الخطوة اللي بتسرق هي الرابعة. عشان كده راجع كل موافقة قبل ما تأكدها.</p>
+  </div>
+
+  <div class="box">
+    <h3>خمس عادات تحميك</h3>
+    <ul>
+      <li>استخدم <b>محفظة تانية صغيرة</b> للتجارب والمواقع الجديدة، وسيب محفظتك الأساسية بعيدة.</li>
+      <li>راجع موافقاتك كل فترة من <span class="ltr">revoke.cash/token-approval-checker/base</span> واشطب أي إذن مش محتاجه.</li>
+      <li>متشاركش شاشتك مع أي حد بيقول إنه بيساعدك، ومتنزّلش برامج تحكّم عن بُعد.</li>
+      <li>افتح المواقع بنفسك من اللينك الرسمي، مش من رسالة.</li>
+      <li>لو حسّيت إن محفظتك اتسرقت: حرّك أي أصل باقي لمحفظة جديدة فورًا (لو لسه عندك غاز)، وغير الموافقات.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="checklist">
+  <div class="num">09</div>
+  <h2>قائمة تحقق قبل أي معاملة</h2>
+  <ul class="check">
+    <li><input type="checkbox" id="c1"><label for="c1">الشبكة المختارة هي <b>Base</b> (أو الشبكة اللي أنا قاصدها فعلًا)؟</label></li>
+    <li><input type="checkbox" id="c2"><label for="c2">راجعت أول 5 حروف وآخر 5 حروف من العنوان، من مصدر موثوق مش من رسالة؟</label></li>
+    <li><input type="checkbox" id="c3"><label for="c3">عندي ETH كفاية للغاز؟</label></li>
+    <li><input type="checkbox" id="c4"><label for="c4">المبلغ اللي بحرّكه مبلغ أقدر أخسره من غير ما أتضايق؟</label></li>
+    <li><input type="checkbox" id="c5"><label for="c5">لو فيه Approve: أنا عارف الموقع ده كويس، والموافقة على العملة اللي أنا قاصدها؟</label></li>
+    <li><input type="checkbox" id="c6"><label for="c6">كلمات الاسترداد على ورق، ومش على تليفون ولا سحابة؟</label></li>
+  </ul>
+</section>
+
+<section id="faq">
+  <div class="num">10</div>
+  <h2>أسئلة بتتكرر</h2>
+
+  <h3>حوّلت فلوس ومش ظاهرة في المحفظة</h3>
+  <p>اتأكد الأول من المستكشف: لو التحويل ناجح على شبكة تانية (زي Ethereum)، يبقى الفلوس موجودة بس مش على Base — محتاج تضيف الشبكة التانية للمحفظة أو تستخدم bridge. لو التحويل لسه معلّق، استنى شوية؛ شبكات تانيه ممكن تاخد دقايق.</p>
+
+  <h3>المعاملة واقفة أو فاشلة</h3>
+  <p>أغلب السبب غاز قليل أو slippage ضيق. زوّد الغاز شوية، أو كبّر نسبة الاستيعاب في شاشة التبادل، وجرّب تاني. المعاملة الفاشلة بتاخد غاز برضه.</p>
+
+  <h3>ضاع التليفون</h3>
+  <p>لو معاك كلمات الاسترداد: نزّل المحفظة على تليفون جديد واستوردها بالكلمات. لو الكلمات ضايعة ومعاكش باك أب — مفيش طريقة للاسترجاع، ومحدش يقدر يساعدك، وأي حد يقول غير كده بيستغل ضغطك.</p>
+
+  <h3>محتاج أوراق أو توثيق هوية؟</h3>
+  <p>المحفظة نفسها: لأ. شراء العملات بكارت أو من منصة: أيوه، المنصات بتطلب توثيق هوية بسبب قوانين مكافحة غسل الأموال. طبيعي إنك تسأل قبل ما تدّي بياناتك لمين.</p>
+
+  <h3>الرسوم بتتدفع بإيه؟</h3>
+  <p>بـ ETH على Base. حتى لو بتحوّل USDC، الرسوم بتتخصم من رصيد ETH. سيب دائمًا رصيد صغير.</p>
+</section>
+
+<div class="hr"></div>
+
+<section id="sources">
+  <h2>المصادر</h2>
+  <p>كل رقم في الصفحة دي جاي من مصدر رسمي، وكل اللينكات اتفتحت وقت النشر:</p>
+  <ul>
+    <li><a href="https://www.base.org/">base.org</a> — الصفحة الرسمية لشبكة Base.</li>
+    <li><a href="https://docs.base.org/get-started/connect-to-base">توثيق Base: أرقام الشبكة</a> — Chain ID 8453، RPC، المستكشف.</li>
+    <li><a href="https://www.coinbase.com/wallet/downloads">صفحة تحميل المحفظة الرسمية</a>.</li>
+    <li><a href="https://help.coinbase.com/en/coinbase/other-topics/other/base">Coinbase Help: Base</a> — توضيح إنه مفيش عملة رسمية للشبكة دلوقتي.</li>
+    <li><a href="https://basescan.org/">basescan.org</a> — مستكشف معاملات Base.</li>
+    <li><a href="https://revoke.cash/token-approval-checker/base">revoke.cash</a> — مراجعة موافقات المحفظة على Base.</li>
+    <li><a href="https://www.cbe.org.eg/en/news-publications/news/2022/09/12/warning-statement">تحذير البنك المركزي المصري</a> بخصوص التعامل في العملات المشفرة.</li>
+  </ul>
+  <p style="font-size:.88rem; color:var(--muted)">الصفحة دي تعليمية ومش نصيحة مالية ولا قانونية. لو لقيت رقم غلط أو حاجة اتغيرت، افتح Issue في الريبو وهنصلحها.</p>
+</section>
+
+<footer>
+  <p><b>Base من الصفر</b> — دليل عربي مجاني، مفيش فيه إعلانات ولا روابط إحالة.</p>
+  <p>مكتوب بالعربي للي عمره ما فتح محفظة. لو نفعك، ابعت اللينك لحد محتاجه.</p>
+</footer>
+
+</div>
+</body>
+</html>
