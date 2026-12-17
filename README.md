@@ -2,7 +2,7 @@
 
 دليل عربي مبسّط بيوصّل أي حد — عمره ما استخدم محفظة — لأول محفظة وأول معاملة على شبكة [Base](https://www.base.org/).
 
-الصفحة واحدة، سريعة، من غير إعلانات ولا روابط إحالة ولا كلام تسويقي.
+الصفحة واحدة، سريعة، من غير إعلانات ولا كلام تسويقي. في آخرها رابط دعوة شخصي للمؤلف، مكتوب عليه بوضوح إنه شخصي وإن الدليل بيشتغل من غيره.
 
 ## المحتوى
 
@@ -40,4 +40,4 @@ open index.html
 
 ## English
 
-An Arabic-language, single-page guide that takes a complete beginner from zero to their first wallet and first transaction on Base. No affiliate links, no hype, no JavaScript. Facts (chain ID, RPC, explorer, wallet download links) are sourced from official Base and Coinbase documentation; the guide also covers the mistakes that cost beginners money and how wallet-drainer scams work.
+An Arabic-language, single-page guide that takes a complete beginner from zero to their first wallet and first transaction on Base. No ads, no hype, no JavaScript. The only commercial element is the author's own invite link, clearly labelled at the end and not required for any step. Facts (chain ID, RPC, explorer, wallet download links) are sourced from official Base and Coinbase documentation; the guide also covers the mistakes that cost beginners money and how wallet-drainer scams work.

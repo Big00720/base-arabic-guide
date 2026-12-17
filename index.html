@@ -123,6 +123,13 @@
   footer{border-top:1px solid var(--line); padding-top:26px; font-size:.9rem; color:var(--muted)}
   footer ul{padding-inline-start:20px}
   .q{border-inline-start:3px solid var(--blue); padding-inline-start:16px; margin:22px 0; color:var(--ink)}
+  /* personal invite block: deliberately plain, not a call to action */
+  .invite{background:#fff; border:1px dashed var(--line); margin-top:34px}
+  .invite h3{font-size:1rem; color:var(--ink)}
+  .invite p{font-size:.92rem; color:var(--muted); margin-bottom:10px}
+  .invite .invite-link{margin:12px 0 10px; font-size:.9rem; word-break:break-all}
+  .invite .invite-link a{color:var(--muted); border-bottom-color:var(--line)}
+  .invite .fine{font-size:.82rem; margin-bottom:0}
   @media (max-width:600px){
     body{font-size:16px}
     h1{font-size:1.65rem}
@@ -436,8 +443,17 @@
   <p style="font-size:.88rem; color:var(--muted)">الصفحة دي تعليمية ومش نصيحة مالية ولا قانونية. لو لقيت رقم غلط أو حاجة اتغيرت، افتح Issue في الريبو وهنصلحها.</p>
 </section>
 
+<section id="invite">
+  <div class="box invite">
+    <h3>رابط دعوة شخصي</h3>
+    <p>الرابط اللي تحت ده رابط دعوة بتاعي أنا. لو نزّلت المحفظة عن طريقه، Coinbase بتديني مكافأة. مفيش حاجة بتتغير عليك: الدليل ده مجاني، وكل خطوة فيه بتشتغل عادي لو نزّلت المحفظة من الموقع الرسمي مباشرة، من غير الرابط ده.</p>
+    <p class="invite-link"><a href="https://wallet.coinbase.com/invite/big007/3WRHGVJP" rel="nofollow noopener">wallet.coinbase.com/invite/big007/3WRHGVJP</a></p>
+    <p class="fine">حطيته في الآخر لوحده، مش جوه الخطوات، عشان تعرف إنه رابط شخصي قبل ما تستخدمه.</p>
+  </div>
+</section>
+
 <footer>
-  <p><b>Base من الصفر</b> — دليل عربي مجاني، مفيش فيه إعلانات ولا روابط إحالة.</p>
+  <p><b>Base من الصفر</b> — دليل عربي مجاني، مفيش فيه إعلانات. فيه رابط دعوة شخصي واحد في آخر الصفحة، ومكتوب عليه إنه شخصي.</p>
   <p>مكتوب بالعربي للي عمره ما فتح محفظة. لو نفعك، ابعت اللينك لحد محتاجه.</p>
 </footer>
 
